@@ -64,6 +64,27 @@ public class Projectile : MonoBehaviour
         initialized = true;
     }
 
+    /// <summary>
+    /// “G’e‚ğƒvƒŒƒCƒ„[’e‚É•Ï‚¦‚ÄAw’è‚ÌŒü‚«‚Ö’µ‚Ë•Ô‚·
+    /// “G’eˆÈŠO‚É‚Í‰½‚à‚µ‚È‚¢
+    /// </summary>
+    public void Reflect(Vector2 direction, float speed, float damageMultiplier)
+    {
+        if (!initialized || consumed || faction != Faction.Enemy) return;
+
+        faction = Faction.Player;
+        damage = Mathf.Max(1, Mathf.RoundToInt(damage * damageMultiplier));
+
+        Vector2 dir = direction.sqrMagnitude > 0f ? direction.normalized : Vector2.up;
+        rb.linearVelocity = dir * speed;
+
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+    }
+
+    /// <summary>”½Ë‚Å‚«‚éó‘Ô‚©</summary>
+    public bool CanReflect => initialized && !consumed && faction == Faction.Enemy;
+
     private void Update()
     {
         if (!initialized || cam == null) return;

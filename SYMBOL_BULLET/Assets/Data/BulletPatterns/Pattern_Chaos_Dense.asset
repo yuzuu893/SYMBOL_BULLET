@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletPatternData
   type: 5
   bulletPrefab: {fileID: 8591082356436110044, guid: 46168479bb85f4d42a063a66f14fc2f0, type: 3}
-  fireInterval: 0.5
+  fireInterval: 0.7
   bulletSpeed: 4
   damage: 1
-  bulletCount: 14
+  bulletCount: 10
   startAngle: 90
   rotationPerShot: 10
   fanSpread: 60
@@ -27,6 +27,8 @@ MonoBehaviour:
   lineDirection: 270
   lineSpacing: 1.3
   lineStagger: 1
+  lineFromScreenEdge: 0
+  lineEdgeMargin: 1
   chaosAngleMin: 200
   chaosAngleMax: 340
   chaosSpeedMin: 2

@@ -74,6 +74,12 @@ public class BulletPatternData : ScriptableObject
     [Tooltip("ONにすると、発射のたびに列を半間隔ずらす（格子状になる）。")]
     [SerializeField] private bool lineStagger = true;
 
+    [Tooltip("ONにすると、列の発射位置をボスではなく画面の端に置く（画面を横断する列になる）。")]
+    [SerializeField] private bool lineFromScreenEdge = false;
+
+    [Tooltip("画面端の発射位置の余白（ユニット）。画面外から出すと自然に見える。")]
+    [SerializeField] private float lineEdgeMargin = 1f;
+
     [Header("不確定の設定")]
     [Tooltip("弾の角度の最小値（度）。")]
     [SerializeField] private float chaosAngleMin = 200f;
@@ -169,18 +175,32 @@ public class BulletPatternData : ScriptableObject
         Vector2 dir = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
         Vector2 side = new Vector2(-dir.y, dir.x); // 進行方向に垂直
 
-        // 列の中心を origin に合わせる
         float firstOffset = -lineSpacing * (bulletCount - 1) * 0.5f;
-
-        // 格子状：奇数回目は半間隔ずらす
         if (lineStagger && shotIndex % 2 == 1)
         {
             firstOffset += lineSpacing * 0.5f;
         }
 
+        // 画面端から出す場合：進行方向の反対側の端に発射位置を置く
+        Vector2 basePos = origin;
+        if (lineFromScreenEdge)
+        {
+            Camera cam = Camera.main;
+            if (cam != null)
+            {
+                Vector3 c = cam.transform.position;
+                float halfH = cam.orthographicSize;
+                float halfW = halfH * cam.aspect;
+                // dir が右向きなら左端、下向きなら上端、…から出す
+                basePos = new Vector2(
+                    c.x - Mathf.Sign(dir.x) * (Mathf.Abs(dir.x) > 0.5f ? halfW + lineEdgeMargin : 0f),
+                    c.y - Mathf.Sign(dir.y) * (Mathf.Abs(dir.y) > 0.5f ? halfH + lineEdgeMargin : 0f));
+            }
+        }
+
         for (int i = 0; i < bulletCount; i++)
         {
-            Vector2 pos = origin + side * (firstOffset + lineSpacing * i);
+            Vector2 pos = basePos + side * (firstOffset + lineSpacing * i);
             SpawnBulletAt(pos, lineDirection, bulletSpeed);
         }
     }

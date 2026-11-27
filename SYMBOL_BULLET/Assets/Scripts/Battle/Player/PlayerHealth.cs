@@ -53,6 +53,13 @@ public class PlayerHealth : MonoBehaviour
         OnHealthChanged?.Invoke(currentHP, maxHP);
     }
 
+    /// <summary>w’è•b”‚Ì–³“G‚ğ—^‚¦‚éi‚·‚Å‚É‚æ‚è’·‚¢–³“G‚ª‚ ‚ê‚Î‰„‚Î‚³‚È‚¢jB</summary>
+    public void GrantInvincibility(float seconds)
+    {
+        if (IsDefeated) return;
+        invincibleUntil = Mathf.Max(invincibleUntil, Time.time + seconds);
+    }
+
     public void TakeDamage(int amount)
     {
         if (IsDefeated || IsInvincible || amount < 0) return;

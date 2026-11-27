@@ -17,7 +17,7 @@ MonoBehaviour:
   fireInterval: 0.09
   bulletSpeed: 4
   damage: 1
-  bulletCount: 4
+  bulletCount: 3
   startAngle: 90
   rotationPerShot: 9
   fanSpread: 60
@@ -27,6 +27,8 @@ MonoBehaviour:
   lineDirection: 270
   lineSpacing: 1.3
   lineStagger: 1
+  lineFromScreenEdge: 0
+  lineEdgeMargin: 1
   chaosAngleMin: 200
   chaosAngleMax: 340
   chaosSpeedMin: 2

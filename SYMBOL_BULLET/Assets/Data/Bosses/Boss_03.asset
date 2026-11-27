@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Order
   symbol: "\u25A1"
   bossColor: {r: 0, g: 0.6301887, b: 0.03728151, a: 1}
-  maxHP: 300
+  maxHP: 400
   phase2Threshold: 0.7
   phase3Threshold: 0.35
   initialDeley: 1
@@ -28,6 +28,7 @@ MonoBehaviour:
   - label: Phase2
     patterns:
     - {fileID: 11400000, guid: 427b8f15a9d2cd7469a883dfe7a4ed78, type: 2}
+    - {fileID: 11400000, guid: abf865eb219d563489bf4628d74abb99, type: 2}
   - label: Phase3
     patterns:
     - {fileID: 11400000, guid: 427b8f15a9d2cd7469a883dfe7a4ed78, type: 2}

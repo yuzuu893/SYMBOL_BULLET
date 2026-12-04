@@ -73,8 +73,13 @@ public class BossController : MonoBehaviour
         //HP‚ÍAwake ‚ÌÀs‡‚É×–‚‚³‚ê‚È‚¢‚æ‚¤,Start‚Å“K—p
         health.SetMaxHP(data.MaxHP);
 
-        SpriteRenderer sr = GetComponent<SpriteRenderer>();
-        if (sr != null) sr.color = data.BossColor;
+        BossVisual visual = GetComponent<BossVisual>();
+        if (visual != null) visual.Apply(data);
+        else
+        {
+            SpriteRenderer sr = GetComponent<SpriteRenderer>();
+            if (sr != null) sr.color = data.BossColor;
+        }
 
         started = true;
         ApplyPhase(1, data.InitialDeley);

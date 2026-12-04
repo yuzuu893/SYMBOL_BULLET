@@ -51,7 +51,7 @@ public class BossSelectManager : MonoBehaviour
         if (label != null)
         {
             int high = SaveManager.GetHighScore(boss.BossId);
-            label.text = $"{boss.BossId}  {boss.DisplayName}    HI {high:N0}";
+            label.text = $"{boss.Symbol}  {boss.BossId}  {boss.DisplayName}    HI {high:N0}";
         }
 
         //ラムダが各ボスを正しく捕まえられるよう、ローカル変数に入れる

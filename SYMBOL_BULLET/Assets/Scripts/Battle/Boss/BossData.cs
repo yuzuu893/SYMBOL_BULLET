@@ -20,6 +20,9 @@ public class BossData : ScriptableObject
     [Tooltip("ボスの色")]
     [SerializeField] private Color bossColor = Color.red;
 
+    [Tooltip("ボスの見た目の画像（任意） 設定すると文字表示より優先される")]
+    [SerializeField] private Sprite symbolSprite;
+
     [Header("戦闘設定")]
     [Min(1)]
     [SerializeField] private int maxHP = 300;
@@ -45,6 +48,7 @@ public class BossData : ScriptableObject
     public string DisplayName => displayName;
     public string Symbol => symbol;
     public Color BossColor => bossColor;
+    public Sprite SymbolSprite => symbolSprite;
     public int MaxHP => maxHP;
     public float Phase2Threshold => phase2Threshold;
     public float Phase3Threshold => phase3Threshold;
